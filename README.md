@@ -41,6 +41,10 @@ on what it was built for, not that it generalises. The robustness suite is the h
 section. Those limits sit just below today's values, so the gate stops things getting worse; it doesn't say this is good
 enough to ship. The 7 cases are marked as known misses, and strict `xfail` fails the run if one starts to pass.
 
+![Quality gate table from CI on 28 Nov 2026: every suite within its limits, robustness answer_correct 0.533 against a limit of 0.5](docs/images/quality-gate.png)
+
+The gate table of a scheduled CI run (28 Nov 2026), from `reports/summary.md` in the `eval-reports` artifact.
+
 ## Run it
 
 ```
