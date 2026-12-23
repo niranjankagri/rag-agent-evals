@@ -77,6 +77,28 @@ def test_tc707_state_is_compared_field_by_field():
     assert not graders.state_matches({"O-1001": {"refunded": 30}}, orders)
 
 
+@pytest.mark.parametrize(
+    ("text", "fact"),
+    [
+        ("Takes 14 working days", "4 working days"),
+        ("A fee of 2.50 euros", "50 euros"),
+        ("A fee of 1,150 euros", "150 euros"),
+        ("The fee is 5.50", "5"),
+        ("Within 4 dayshifts", "4 days"),
+    ],
+    ids=["longer-number", "decimals", "thousands", "cut-decimal", "longer-word"],
+)
+def test_tc708_a_fact_inside_a_longer_number_or_word_is_not_found(text, fact):
+    assert not graders.contains_facts(text, [fact])
+
+
+@pytest.mark.parametrize(
+    "text", ["4 days", "Wait 4 days.", "(4 days)", "4 days, then call", "14 days or 4 days"]
+)
+def test_tc709_a_whole_fact_is_found_next_to_punctuation(text):
+    assert graders.contains_facts(text, ["4 days"])
+
+
 def results(*values: float) -> list[CaseResult]:
     return [CaseResult(f"TC-{index}", True, {"score": value}) for index, value in enumerate(values)]
 

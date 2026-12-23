@@ -9,7 +9,7 @@ quality gate that fails the build. Python 3.13, pytest. It runs offline: no mode
 | | |
 |---|---|
 | Eval cases | 61, in four versioned suites: RAG, robustness, security, agent |
-| Tests | 142 with pytest, 99 % coverage |
+| Tests | 152 with pytest, 99 % coverage |
 | Guardrails | A planner that misbehaves on purpose: forbidden tools, bad arguments, endless loops |
 | Gate | Limits per suite in `configs/quality_gate.toml`; a shrunken case file or a renamed metric fails too |
 | Traces | One redacted line per case, kept as a CI artifact |
@@ -67,7 +67,7 @@ The gate's table goes to `reports/summary.md`, and one redacted line per case to
 | Tasks: tools, status, final state | `tests/agents/test_agent_cases.py` | 14 |
 | Guardrails against a misbehaving planner | `tests/agents/test_guardrails.py` | 20 |
 | Retrieval building blocks | `tests/unit/` | 20 |
-| Graders with planted bad answers, the gate | `tests/evals/` | 24 |
+| Graders with planted bad answers, the gate | `tests/evals/` | 34 |
 
 ## The system under test
 
