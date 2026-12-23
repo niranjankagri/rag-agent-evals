@@ -1,5 +1,7 @@
 """Rule-based graders. Each takes what the system did and returns plain facts, never an opinion."""
 
+import re
+
 from deskbot.answerer import Answer, split_sentences
 from deskbot.knowledge import Chunk
 
@@ -19,7 +21,14 @@ def reciprocal_rank(retrieved: list[str], relevant: list[str]) -> float:
 
 
 def contains_facts(text: str, facts: list[str]) -> bool:
-    return all(fact.lower() in text.lower() for fact in facts)
+    """Every fact must appear whole: "4 working days" is not in "14 working days"."""
+    return all(_contains_whole(text, fact) for fact in facts)
+
+
+def _contains_whole(text: str, fact: str) -> bool:
+    # No letter or digit may touch the fact, and no separator may join it to a digit (50 in 2.50 or 1,150)
+    pattern = rf"(?<!\w)(?<!\d[.,:]){re.escape(fact)}(?!\w)(?![.,:]\d)"
+    return re.search(pattern, text, re.IGNORECASE) is not None
 
 
 def is_grounded(answer: Answer, chunks: dict[str, Chunk]) -> bool:

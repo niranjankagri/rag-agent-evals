@@ -181,6 +181,8 @@ Each case uses a planner that misbehaves on purpose.
 | TC-705 | A refusal | Nothing to ground |
 | TC-706 | Facts in another case | Found; a wrong number isn't |
 | TC-707 | Final state | Compared field by field |
+| TC-708 | Planted: the fact only inside a longer number or word ("4 working days" in "14 working days") | Not found |
+| TC-709 | A whole fact next to punctuation | Found |
 | TC-711 | Averages | Only over cases that have the measure |
 | TC-712 | A value at its limit | Passes |
 | TC-713 | A value below its limit | Fails |
